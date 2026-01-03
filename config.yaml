@@ -1,0 +1,60 @@
+# Whisper Live Configuration
+# Real-time streaming transcription server
+
+# Server Configuration
+server:
+  host: "0.0.0.0"
+  port: 8000
+  cors_origins:
+    - "*"
+
+# Whisper Model Configuration
+model:
+  # Model size: tiny, base, small, medium, large-v2, large-v3
+  size: "turbo"
+  # Path to local model files (optional, if not set will download)
+  model_path: "../local-whisper/models/models--deepdml--faster-whisper-large-v3-turbo-ct2/snapshots/44cbbd1adefe7387c83df88963a6d9ac4c9adea5"
+  # Device: cuda or cpu
+  device: "cuda"
+  # Compute type: float16, int8, int8_float16
+  compute_type: "float16"
+  # Beam size for decoding (1 = greedy, higher = better quality but slower)
+  beam_size: 5
+  # Language code (null for auto-detection)
+  language: null
+
+# VAD (Voice Activity Detection) Configuration
+vad:
+  # Use VAD to filter out silence
+  enabled: true
+  # VAD threshold (0.0 - 1.0, higher = more aggressive)
+  threshold: 0.5
+  # Minimum duration of speech to process (seconds)
+  min_speech_duration: 0.1
+  # Minimum duration of silence to end a segment (seconds)
+  min_silence_duration: 0.5
+
+# Audio Processing Configuration
+audio:
+  # Sample rate for audio (16kHz is standard for Whisper)
+  sample_rate: 16000
+  # Channels (1 = mono)
+  channels: 1
+  # Audio chunk size for transcription (samples)
+  chunk_size: 512
+  # Maximum buffer duration in seconds (prevents memory leaks)
+  max_buffer_duration: 60.0
+
+# Transcription Loop Configuration
+transcription:
+  # Interval between transcription attempts (seconds)
+  interval: 0.1
+  # Same output threshold (how many times partial result must repeat before finalizing)
+  same_output_threshold: 2
+  # Whether to enable partial results streaming
+  enable_partial_results: true
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
